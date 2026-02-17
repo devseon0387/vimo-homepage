@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "브랜드 런칭 캠페인",
+    "category": "광고",
+    "thumbnail": "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=600&h=400&fit=crop",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "client": "ABC 코스메틱",
+    "description": "신규 브랜드 런칭을 위한 감성적인 광고 영상 제작"
+  },
+  {
+    "id": 2,
+    "title": "뮤직비디오 'Moonlight'",
+    "category": "뮤직비디오",
+    "thumbnail": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "client": "인디 아티스트",
+    "description": "몽환적인 분위기의 인디 뮤직비디오"
+  },
+  {
+    "id": 3,
+    "title": "기업 소개 영상",
+    "category": "기업홍보",
+    "thumbnail": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "client": "테크 스타트업",
+    "description": "혁신적인 기술 스타트업의 비전을 담은 기업 소개 영상"
+  },
+  {
+    "id": 4,
+    "title": "제품 홍보 영상",
+    "category": "광고",
+    "thumbnail": "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&h=400&fit=crop",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "client": "전자제품 브랜드",
+    "description": "최신 전자제품의 기능을 돋보이게 하는 시네마틱 영상"
+  },
+  {
+    "id": 5,
+    "title": "뮤직비디오 'Sunrise'",
+    "category": "뮤직비디오",
+    "thumbnail": "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&h=400&fit=crop",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "client": "K-POP 그룹",
+    "description": "다이나믹한 퍼포먼스와 화려한 비주얼의 뮤직비디오"
+  },
+  {
+    "id": 6,
+    "title": "채용 브랜딩 영상",
+    "category": "기업홍보",
+    "thumbnail": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "client": "대기업 HR",
+    "description": "MZ세대 타겟 채용 브랜딩 영상"
+  },
+  {
+    "id": 7,
+    "title": "SNS 숏폼 시리즈",
+    "category": "숏폼",
+    "thumbnail": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "client": "패션 브랜드",
+    "description": "인스타그램·틱톡용 트렌디한 숏폼 콘텐츠"
+  },
+  {
+    "id": 8,
+    "title": "바이럴 영상 캠페인",
+    "category": "숏폼",
+    "thumbnail": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&h=400&fit=crop",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "client": "F&B 브랜드",
+    "description": "SNS 바이럴을 위한 임팩트 있는 숏폼 영상"
+  }
+]

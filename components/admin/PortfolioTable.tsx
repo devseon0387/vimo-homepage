@@ -75,9 +75,19 @@ export default function PortfolioTable({ items: initialItems }: PortfolioTablePr
   const handleDelete = async (id: number) => {
     if (!confirm("정말 삭제하시겠습니까?")) return;
     setDeletingId(id);
+
+    // optimistic UI: 즉시 목록에서 제거
+    const prevItems = [...items];
+    setItems((prev) => prev.filter((item) => item.id !== id));
+
     try {
-      await fetch(`/api/portfolio/${id}`, { method: "DELETE" });
+      const res = await fetch(`/api/portfolio/${id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error("delete failed");
       router.refresh();
+    } catch {
+      // 실패 시 롤백
+      setItems(prevItems);
+      alert("삭제에 실패했습니다. 다시 시도해주세요.");
     } finally {
       setDeletingId(null);
     }
@@ -93,8 +103,15 @@ export default function PortfolioTable({ items: initialItems }: PortfolioTablePr
     setShowForm(true);
   };
 
-  const handleFormSuccess = () => {
+  const handleFormSuccess = (newItem?: PortfolioItem) => {
     setShowForm(false);
+    if (editItem && newItem) {
+      // optimistic: 수정된 항목 즉시 반영
+      setItems((prev) => prev.map((item) => (item.id === newItem.id ? newItem : item)));
+    } else if (newItem) {
+      // optimistic: 새 항목 즉시 추가
+      setItems((prev) => [...prev, newItem]);
+    }
     setEditItem(null);
     router.refresh();
   };

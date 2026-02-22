@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { PortfolioItem } from "@/data/portfolio";
 
@@ -10,9 +10,17 @@ interface VideoModalProps {
 }
 
 export default function VideoModal({ item, onClose }: VideoModalProps) {
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    setIframeLoaded(false);
+  }, [item]);
+
   useEffect(() => {
     if (item) {
       document.body.style.overflow = "hidden";
+      setTimeout(() => closeRef.current?.focus(), 100);
     }
     return () => {
       document.body.style.overflow = "";
@@ -31,6 +39,9 @@ export default function VideoModal({ item, onClose }: VideoModalProps) {
     <AnimatePresence>
       {item && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={item.title}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -43,15 +54,15 @@ export default function VideoModal({ item, onClose }: VideoModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-4xl bg-surface rounded-2xl overflow-hidden shadow-2xl shadow-black/50"
+            className="relative w-[min(100%-2rem,56rem)] bg-surface rounded-2xl overflow-hidden shadow-2xl shadow-black/50"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
             <motion.button
-              initial={{ opacity: 0, rotate: -90 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              transition={{ delay: 0.3 }}
-              whileHover={{ scale: 1.1, rotate: 90 }}
+              ref={closeRef}
+              initial={{ opacity: 1 }}
+              animate={{ opacity: 1 }}
+              whileHover={{ scale: 1.1 }}
               onClick={onClose}
               className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 hover:bg-accent text-white transition-colors"
               aria-label="닫기"
@@ -72,13 +83,23 @@ export default function VideoModal({ item, onClose }: VideoModalProps) {
             </motion.button>
 
             {/* Video */}
-            <div className="aspect-video">
+            <div className="aspect-video relative bg-black">
+              {!iframeLoaded && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <motion.span
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                    className="w-8 h-8 border-2 border-white/20 border-t-accent rounded-full"
+                  />
+                </div>
+              )}
               <iframe
                 src={item.videoUrl}
                 title={item.title}
-                className="w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                className={`w-full h-full transition-opacity duration-300 ${iframeLoaded ? "opacity-100" : "opacity-0"}`}
+                allow="picture-in-picture; fullscreen"
                 allowFullScreen
+                onLoad={() => setIframeLoaded(true)}
               />
             </div>
 

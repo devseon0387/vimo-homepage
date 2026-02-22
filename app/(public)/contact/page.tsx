@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import ContactForm from "@/components/ContactForm";
 import ContactPageContent from "@/components/ContactPageContent";
 
 export const metadata: Metadata = {
@@ -10,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="pt-28 pb-28 px-4 relative">
-      <div className="max-w-6xl mx-auto">
+    <section className="min-h-[calc(100svh-4rem)] mt-16 flex items-center px-4 py-6 sm:py-10 relative">
+      <div className="max-w-6xl mx-auto w-full">
         <ContactPageContent />
       </div>
     </section>

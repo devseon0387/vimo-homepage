@@ -48,13 +48,17 @@ export async function isValidToken(token: string): Promise<boolean> {
   const sigHex = token.slice(dotIndex + 1);
   if (!timestamp || !sigHex) return false;
 
+  // 24시간 만료 체크
+  const ts = parseInt(timestamp, 10);
+  if (isNaN(ts) || Date.now() - ts > 24 * 60 * 60 * 1000) return false;
+
   try {
     const key = await getHmacKey(secret);
     const sigBytes = hexToUint8Array(sigHex);
     return await globalThis.crypto.subtle.verify(
       "HMAC",
       key,
-      sigBytes,
+      sigBytes.buffer as ArrayBuffer,
       encoder.encode(timestamp)
     );
   } catch {

@@ -15,12 +15,24 @@
 body {
   background: var(--color-background);
   color: var(--color-foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Smooth scroll */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+/* Smooth scroll + 스크롤바 레이아웃 시프트 방지 */
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  color-scheme: dark;
 }
 
 /* 커스텀 커서 활성 시 기본 커서 숨김 (터치 기기 제외) */
@@ -45,6 +57,20 @@ html {
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+/* 모바일 탭 하이라이트 제거 */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 모션 감소 선호 시 애니메이션 최소화 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Custom scrollbar */

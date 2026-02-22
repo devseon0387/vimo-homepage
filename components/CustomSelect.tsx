@@ -28,6 +28,7 @@ export default function CustomSelect({
   required,
 }: CustomSelectProps) {
   const [open, setOpen] = useState(false);
+  const [focusedIndex, setFocusedIndex] = useState(-1);
   const ref = useRef<HTMLDivElement>(null);
 
   const selected = options.find((o) => o.value === value);
@@ -41,6 +42,31 @@ export default function CustomSelect({
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, []);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      setOpen(false);
+      return;
+    }
+    if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      setOpen(true);
+      setFocusedIndex(options.findIndex((o) => o.value === value));
+      return;
+    }
+    if (!open) return;
+    e.preventDefault();
+    if (e.key === "ArrowDown") {
+      setFocusedIndex((prev) => (prev + 1) % options.length);
+    } else if (e.key === "ArrowUp") {
+      setFocusedIndex((prev) => (prev - 1 + options.length) % options.length);
+    } else if (e.key === "Enter" || e.key === " ") {
+      if (focusedIndex >= 0 && focusedIndex < options.length) {
+        onChange(options[focusedIndex].value);
+        setOpen(false);
+      }
+    }
+  };
 
   return (
     <div ref={ref} className="relative" id={id}>
@@ -59,6 +85,9 @@ export default function CustomSelect({
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
+        onKeyDown={handleKeyDown}
+        aria-haspopup="listbox"
+        aria-expanded={open}
         className={`w-full flex items-center justify-between bg-white/[0.03] border rounded-lg px-4 py-3 text-left transition-all duration-200 text-[15px] focus:outline-none ${
           open
             ? "border-accent/60 bg-white/[0.05]"
@@ -95,10 +124,11 @@ export default function CustomSelect({
             transition={{ duration: 0.15, ease: "easeOut" }}
             className="absolute z-50 mt-1.5 w-full bg-surface border border-white/10 rounded-xl overflow-hidden shadow-xl shadow-black/40"
           >
-            {options.map((option) => {
+            {options.map((option, idx) => {
               const isSelected = option.value === value;
+              const isFocused = idx === focusedIndex;
               return (
-                <li key={option.value}>
+                <li key={option.value} role="option" aria-selected={isSelected}>
                   <button
                     type="button"
                     onClick={() => {
@@ -108,6 +138,8 @@ export default function CustomSelect({
                     className={`w-full text-left px-4 py-3 text-[14px] flex items-center justify-between transition-colors duration-150 ${
                       isSelected
                         ? "text-accent bg-accent/10"
+                        : isFocused
+                        ? "text-foreground bg-white/5"
                         : "text-foreground hover:bg-white/5"
                     }`}
                   >

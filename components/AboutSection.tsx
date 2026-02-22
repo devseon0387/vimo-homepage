@@ -48,21 +48,21 @@ function StatCard({ value, label, delay }: { value: string; label: string; delay
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
-      whileHover={{ y: -6, scale: 1.03 }}
+      whileHover={{ y: -4 }}
       className="group rounded-2xl p-6 border border-white/8 bg-white/[0.03] text-center
                  hover:border-[#e63946]/40 hover:bg-[#e63946]/[0.05] transition-colors duration-300 cursor-default"
     >
       <motion.p className="text-4xl font-bold text-[#e63946] mb-1 transition-transform duration-300">
         {isNaN(num) ? value : rounded}
       </motion.p>
-      <p className="text-[#888888] text-sm group-hover:text-white/60 transition-colors duration-300">{label}</p>
+      <p className="text-[#999999] text-sm group-hover:text-white/60 transition-colors duration-300">{label}</p>
     </motion.div>
   );
 }
 
 export default function AboutSection() {
   return (
-    <section className="bg-[#0a0a0a] py-32 px-4">
+    <section className="bg-[#0a0a0a] py-16 sm:py-24 lg:py-32 px-4">
       <div className="max-w-5xl mx-auto">
         <div className="grid md:grid-cols-2 gap-16 items-center">
 
@@ -77,11 +77,11 @@ export default function AboutSection() {
             <span className="text-[#e63946] text-sm font-semibold uppercase tracking-widest mb-4 block">
               About Us
             </span>
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6 leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight">
               우리는<br />
               <span className="text-[#e63946]">비디오모먼트</span>입니다
             </h2>
-            <p className="text-[#888888] text-lg leading-relaxed">
+            <p className="text-[#999999] text-lg leading-relaxed">
               광고, 뮤직비디오, 기업홍보 영상까지 —<br />
               클라이언트의 이야기를 시네마틱 영상으로 담아냅니다.
             </p>

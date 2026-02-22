@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import PortfolioGrid from "@/components/PortfolioGrid";
 import PortfolioPageHeader from "@/components/PortfolioPageHeader";
+import Footer from "@/components/Footer";
 import { getPortfolioItems } from "@/lib/portfolio";
 
 export const dynamic = "force-dynamic";
@@ -15,14 +16,17 @@ export default function PortfolioPage() {
   const items = getPortfolioItems();
 
   return (
-    <section className="pt-28 pb-24 px-4 relative">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-accent/5 to-transparent pointer-events-none" />
+    <>
+      <section className="pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24 px-4 relative">
+        {/* Background decoration */}
+        <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-accent/5 to-transparent pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto relative">
-        <PortfolioPageHeader />
-        <PortfolioGrid items={items} />
-      </div>
-    </section>
+        <div className="max-w-7xl mx-auto relative">
+          <PortfolioPageHeader />
+          <PortfolioGrid items={items} />
+        </div>
+      </section>
+      <Footer />
+    </>
   );
 }

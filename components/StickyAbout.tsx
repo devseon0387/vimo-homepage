@@ -31,7 +31,7 @@ function StatCard({
       className="rounded-2xl p-6 border border-white/8 bg-white/[0.03] text-center"
     >
       <p className="text-4xl font-bold text-[#e63946] mb-1">{value}</p>
-      <p className="text-[#888888] text-sm">{label}</p>
+      <p className="text-[#999999] text-sm">{label}</p>
     </motion.div>
   );
 }
@@ -80,7 +80,7 @@ export default function StickyAbout() {
           {/* Heading */}
           <motion.h2
             style={{ opacity: headOpacity, y: headY }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
           >
             우리는 <span className="text-[#e63946]">비디오모먼트</span>입니다
           </motion.h2>
@@ -88,14 +88,14 @@ export default function StickyAbout() {
           {/* Description */}
           <motion.p
             style={{ opacity: descOpacity, y: descY }}
-            className="text-[#888888] text-lg max-w-2xl mx-auto mb-16 leading-relaxed"
+            className="text-[#999999] text-base sm:text-lg max-w-2xl mx-auto mb-10 sm:mb-16 leading-relaxed"
           >
             광고, 뮤직비디오, 기업홍보 영상까지 —<br />
             클라이언트의 이야기를 시네마틱 영상으로 담아냅니다.
           </motion.p>
 
           {/* 통계 카드 — 하나씩 순서대로 등장 */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {STATS.map((stat, i) => (
               <StatCard
                 key={stat.label}

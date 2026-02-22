@@ -11,13 +11,13 @@ const fadeUp = {
 
 export default function CTASection() {
   return (
-    <section className="bg-[#0a0a0a] py-32 px-4 relative overflow-hidden">
+    <section className="bg-[#0a0a0a] py-16 sm:py-24 lg:py-32 px-4 relative overflow-hidden">
       {/* 배경 빨간 광원 */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <motion.div
           animate={{ scale: [1, 1.15, 1], opacity: [0.12, 0.2, 0.12] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="w-[500px] h-[500px] rounded-full bg-[#e63946] blur-[120px]"
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="w-[min(500px,80vw)] h-[min(500px,80vw)] rounded-full bg-[#e63946] blur-[120px]"
         />
       </div>
 
@@ -28,7 +28,7 @@ export default function CTASection() {
         whileInView="show"
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.7 }}
-        className="relative max-w-3xl mx-auto rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-14 text-center"
+        className="relative max-w-3xl mx-auto rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-6 sm:p-10 lg:p-14 text-center"
       >
         {/* 카드 모서리 악센트 */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-px bg-gradient-to-r from-transparent via-[#e63946]/60 to-transparent" />
@@ -44,7 +44,7 @@ export default function CTASection() {
         <motion.h2
           variants={fadeUp}
           transition={{ delay: 0.15 }}
-          className="text-4xl sm:text-5xl font-bold mb-6 leading-tight"
+          className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight"
         >
           프로젝트를{" "}
           <span className="text-[#e63946]">시작</span>
@@ -54,7 +54,7 @@ export default function CTASection() {
         <motion.p
           variants={fadeUp}
           transition={{ delay: 0.2 }}
-          className="text-[#888888] text-lg leading-relaxed mb-10 max-w-xl mx-auto"
+          className="text-[#999999] text-lg leading-relaxed mb-10 max-w-xl mx-auto"
         >
           새로운 영상 프로젝트를 계획하고 계신가요?
           <br />

@@ -13,7 +13,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 400 });
+  }
   const items = getPortfolioItems();
   const newId =
     items.length > 0 ? Math.max(...items.map((i) => i.id)) + 1 : 1;

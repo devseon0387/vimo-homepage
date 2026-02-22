@@ -19,9 +19,18 @@ export default function AdminNavbar() {
           <span className="ml-2 text-xs text-[#888888] font-normal">Admin</span>
         </Link>
         <div className="flex items-center gap-4">
+          <a
+            href="https://analytics.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-[#888888] hover:text-white transition-colors"
+          >
+            방문자 분석 ↗
+          </a>
           <Link
             href="/"
             target="_blank"
+            rel="noopener noreferrer"
             className="text-sm text-[#888888] hover:text-white transition-colors"
           >
             사이트 보기 ↗

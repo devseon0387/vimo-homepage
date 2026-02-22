@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import type { PortfolioItem } from "@/data/portfolio";
 import VideoModal from "@/components/VideoModal";
 
@@ -24,6 +25,11 @@ function TiltCard({
   delay: number;
 }) {
   const cardRef = useRef<HTMLButtonElement>(null);
+  const [canHover, setCanHover] = useState(true);
+
+  useEffect(() => {
+    setCanHover(window.matchMedia("(hover: hover)").matches);
+  }, []);
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -34,6 +40,7 @@ function TiltCard({
   const glareX = useTransform(rawY, [-MAX_TILT, MAX_TILT], ["0%", "100%"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!canHover) return;
     const rect = cardRef.current?.getBoundingClientRect();
     if (!rect) return;
     const px = (e.clientX - rect.left) / rect.width  - 0.5; // -0.5 ~ 0.5
@@ -62,20 +69,22 @@ function TiltCard({
         onClick={onSelect}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
+        whileTap={!canHover ? { scale: 0.98 } : undefined}
         style={{
-          rotateX,
-          rotateY,
+          rotateX: canHover ? rotateX : 0,
+          rotateY: canHover ? rotateY : 0,
           transformStyle: "preserve-3d",
         }}
         className="group relative w-full aspect-video rounded-2xl overflow-hidden text-left focus:outline-none"
       >
         {item.thumbnail ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={item.thumbnail}
             alt={item.title}
+            fill
             draggable={false}
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 640px"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         ) : (
           <div className="w-full h-full bg-white/5 flex items-center justify-center text-[#888888]">
@@ -98,7 +107,7 @@ function TiltCard({
 
         {/* 재생 버튼 */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="w-14 h-14 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
               <path d="M8 5v14l11-7z" />
             </svg>
@@ -106,7 +115,7 @@ function TiltCard({
         </div>
 
         {/* 카드 정보 */}
-        <div className="absolute bottom-0 left-0 right-0 p-6">
+        <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
           <span className="text-[#e63946] text-xs font-semibold uppercase tracking-widest">
             {item.category}
           </span>
@@ -125,7 +134,7 @@ export default function HomePortfolioSection({ items }: { items: PortfolioItem[]
 
   return (
     <>
-      <section className="bg-[#111111] py-32 px-4">
+      <section className="bg-[#111111] py-16 sm:py-24 lg:py-32 px-4">
         <div className="max-w-5xl mx-auto">
 
           {/* 섹션 헤딩 */}
@@ -140,7 +149,7 @@ export default function HomePortfolioSection({ items }: { items: PortfolioItem[]
             <span className="text-[#e63946] text-sm font-semibold uppercase tracking-widest mb-4 block">
               Portfolio
             </span>
-            <h2 className="text-4xl sm:text-5xl font-bold">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">
               대표 <span className="text-[#e63946]">작품</span>
             </h2>
           </motion.div>

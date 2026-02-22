@@ -20,12 +20,12 @@ export default function PortfolioCard({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3, delay: index * 0.04, ease: "easeOut" }}
-      whileHover={{ y: -8 }}
+      whileHover={{ y: -6 }}
       onClick={() => onSelect(item)}
       className="group relative overflow-hidden rounded-xl bg-surface cursor-pointer text-left w-full"
     >
       {/* Glow effect on hover */}
-      <div className="absolute -inset-0.5 bg-gradient-to-b from-accent/20 to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm" />
+      <div className="absolute -inset-0.5 bg-gradient-to-b from-accent/20 to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-md" />
 
       <div className="relative bg-surface rounded-xl overflow-hidden">
         {/* Thumbnail */}
@@ -34,7 +34,7 @@ export default function PortfolioCard({
             src={item.thumbnail}
             alt={item.title}
             fill
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
           {/* Gradient overlay */}

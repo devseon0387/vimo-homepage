@@ -2,15 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
-
-interface PortfolioItem {
-  id: number;
-  title: string;
-  category: string;
-  thumbnail: string;
-  client: string;
-  description: string;
-}
+import Image from "next/image";
+import type { PortfolioItem } from "@/data/portfolio";
 
 interface Props {
   selected: PortfolioItem[];
@@ -27,16 +20,30 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
   const [category, setCategory] = useState("전체");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    fetch("/api/portfolio")
-      .then((r) => r.json())
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+
+    fetch("/api/portfolio", { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error("fetch failed");
+        return r.json();
+      })
       .then((data) => {
         setItems(data);
         setLoading(false);
         setTimeout(() => searchRef.current?.focus(), 100);
-      });
+      })
+      .catch(() => {
+        setLoading(false);
+        setFetchError(true);
+      })
+      .finally(() => clearTimeout(timeout));
+
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
@@ -44,9 +51,25 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
     return () => { document.body.style.overflow = ""; };
   }, []);
 
+  const panelRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") { onClose(); return; }
+      // 포커스 트랩
+      if (e.key === "Tab" && panelRef.current) {
+        const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
@@ -79,6 +102,9 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
 
   return (
     <motion.div
+      role="dialog"
+      aria-modal="true"
+      aria-label="레퍼런스 선택"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -107,10 +133,11 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
           scale: { type: "spring", stiffness: 380, damping: 30 },
           y: { type: "spring", stiffness: 380, damping: 30 },
         }}
-        className="relative bg-surface border border-white/10 rounded-2xl w-full max-w-2xl shadow-2xl shadow-black/60"
+        ref={panelRef}
+        className="relative bg-surface border border-white/10 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl shadow-black/60"
       >
         {/* Header */}
-        <motion.div layout className="px-6 pt-6 pb-4">
+        <motion.div layout className="px-4 sm:px-6 pt-4 sm:pt-6 pb-4 shrink-0">
           <div className="flex items-start justify-between mb-5">
             <div>
               <h2 className="font-semibold text-[17px]">레퍼런스 선택</h2>
@@ -197,7 +224,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
         <div className="h-px bg-white/5 mx-6" />
 
         {/* Grid */}
-        <div className="overflow-y-auto px-6 py-5 max-h-[50vh]">
+        <div className="overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 flex-1 min-h-0">
           {loading ? (
             <div className="flex items-center justify-center h-40 gap-2 text-muted text-sm">
               <motion.span
@@ -206,6 +233,21 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
                 className="inline-block w-4 h-4 border-2 border-white/20 border-t-accent rounded-full"
               />
               불러오는 중...
+            </div>
+          ) : fetchError ? (
+            <div className="flex flex-col items-center justify-center h-40 text-muted text-sm gap-3">
+              <svg className="w-8 h-8 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+              </svg>
+              <p>포트폴리오를 불러오지 못했습니다</p>
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="text-accent text-xs hover:underline"
+              >
+                다시 시도
+              </button>
             </div>
           ) : filtered.length === 0 ? (
             <motion.div
@@ -222,7 +264,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
           ) : (
             <motion.div
               key={gridKey}
-              className="grid grid-cols-2 sm:grid-cols-3 gap-3"
+              className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"
             >
               {filtered.map((item, i) => {
                 const sel = isSelected(item.id);
@@ -244,10 +286,12 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
                   >
                     {/* Thumbnail */}
                     <div className="aspect-video bg-white/5 relative overflow-hidden">
-                      <img
+                      <Image
                         src={item.thumbnail}
                         alt={item.title}
-                        className={`w-full h-full object-cover transition-transform duration-300 ${
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+                        className={`object-cover transition-transform duration-300 ${
                           !disabled ? "group-hover:scale-105" : ""
                         }`}
                       />
@@ -296,7 +340,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-white/5 flex items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-white/5 flex items-center justify-between gap-3 shrink-0">
           <AnimatePresence mode="wait">
             {localSelected.length === 0 ? (
               <motion.p

@@ -19,7 +19,10 @@ export async function PUT(
 
   const { id: idStr } = await segmentData.params;
   const id = parseInt(idStr);
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 400 });
+  }
   const items = getPortfolioItems();
   const index = items.findIndex((i) => i.id === id);
 

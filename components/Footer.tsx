@@ -21,7 +21,7 @@ export default function Footer() {
             <h3 className="text-lg font-bold mb-4">
               VIDEO<span className="text-accent">MOMENT</span>
             </h3>
-            <p className="text-muted text-sm leading-relaxed">
+            <p className="text-muted/80 text-sm leading-relaxed">
               순간을 영상으로, 감동을 현실로.
               <br />
               비디오모먼트는 브랜드의 이야기를
@@ -107,7 +107,7 @@ export default function Footer() {
 
         <MotionWrapper delay={0.3}>
           <div className="border-t border-white/5 mt-8 pt-8 text-center">
-            <p className="text-muted text-xs">
+            <p className="text-muted/70 text-xs">
               &copy; {new Date().getFullYear()} VideoMoment. All rights
               reserved.
             </p>

@@ -58,7 +58,7 @@ export default function FullPageScroll({ children, labels }: FullPageScrollProps
 
     const onTouchEnd = (e: TouchEvent) => {
       const delta = touchY.current - e.changedTouches[0].clientY;
-      if (Math.abs(delta) > 60) go(current + (delta > 0 ? 1 : -1));
+      if (Math.abs(delta) > 40) go(current + (delta > 0 ? 1 : -1));
     };
 
     // 기존 스크롤 막기
@@ -105,7 +105,7 @@ export default function FullPageScroll({ children, labels }: FullPageScrollProps
       </div>
 
       {/* 섹션 dot 인디케이터 — z-[60]으로 Navbar(z-50) 위에 표시 */}
-      <nav className="fixed right-6 top-1/2 -translate-y-1/2 z-[60] flex flex-col items-center gap-3">
+      <nav className="fixed right-3 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 z-[60] flex flex-col items-center gap-3">
         {slides.map((_, i) => (
           <button
             key={i}
@@ -141,7 +141,7 @@ export default function FullPageScroll({ children, labels }: FullPageScrollProps
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.4 }}
             onClick={() => go(current + 1)}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] text-white/30 hover:text-white/80 transition-colors"
+            className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-[60] text-white/30 hover:text-white/80 transition-colors"
             aria-label="다음 섹션"
           >
             <motion.svg

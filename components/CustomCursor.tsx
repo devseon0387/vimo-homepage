@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const LERP_RING   = 0.1;
 const LERP_DOT    = 0.1;
@@ -11,9 +11,14 @@ const RING_SIZE   = 50;   // 링 크기
 export default function CustomCursor() {
   const dotRef  = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const [isTouch, setIsTouch] = useState(true); // SSR에서는 숨김
 
   useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    setIsTouch(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (isTouch) return;
 
     const dot  = dotRef.current;
     const ring = ringRef.current;
@@ -48,6 +53,7 @@ export default function CustomCursor() {
       mouseX = e.clientX;
       mouseY = e.clientY;
       dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+      startRaf();
     };
 
     const onMouseOver = (e: MouseEvent) => {
@@ -84,7 +90,17 @@ export default function CustomCursor() {
     };
 
     // RAF 루프 — dot 크기 lerp + ring 위치 lerp
+    let rafActive = true;
     const loop = () => {
+      const dotDelta = Math.abs(dotTarget - dotCurrent);
+      const ringDeltaX = Math.abs(mouseX - ringX);
+      const ringDeltaY = Math.abs(mouseY - ringY);
+
+      if (dotDelta < 0.5 && ringDeltaX < 0.5 && ringDeltaY < 0.5) {
+        rafActive = false;
+        return;
+      }
+
       dotCurrent += (dotTarget - dotCurrent) * LERP_DOT;
       setDot(dotCurrent);
 
@@ -95,6 +111,13 @@ export default function CustomCursor() {
       rafId = requestAnimationFrame(loop);
     };
     rafId = requestAnimationFrame(loop);
+
+    const startRaf = () => {
+      if (!rafActive) {
+        rafActive = true;
+        rafId = requestAnimationFrame(loop);
+      }
+    };
 
     window.addEventListener("mousemove",    onMouseMove, { passive: true });
     window.addEventListener("mouseover",    onMouseOver, { passive: true });
@@ -115,7 +138,9 @@ export default function CustomCursor() {
       document.removeEventListener("mouseleave", onDocLeave);
       document.removeEventListener("mouseenter", onDocEnter);
     };
-  }, []);
+  }, [isTouch]);
+
+  if (isTouch) return null;
 
   return (
     <>

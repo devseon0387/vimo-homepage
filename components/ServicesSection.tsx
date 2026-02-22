@@ -48,7 +48,7 @@ const fadeUp = {
 
 export default function ServicesSection() {
   return (
-    <section className="bg-[#111111] py-32 px-4">
+    <section className="bg-[#111111] py-16 sm:py-24 lg:py-32 px-4">
       <div className="max-w-5xl mx-auto">
 
         {/* 헤딩 */}
@@ -63,13 +63,13 @@ export default function ServicesSection() {
           <span className="text-[#e63946] text-sm font-semibold uppercase tracking-widest mb-4 block">
             Services
           </span>
-          <h2 className="text-4xl sm:text-5xl font-bold">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">
             우리가 만드는 <span className="text-[#e63946]">영상</span>
           </h2>
         </motion.div>
 
         {/* 서비스 카드 그리드 */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {SERVICES.map((service, i) => (
             <motion.div
               key={service.title}
@@ -79,7 +79,7 @@ export default function ServicesSection() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.08 }}
               whileHover={{ y: -6 }}
-              className="group relative rounded-2xl p-7 border border-white/8 bg-white/[0.02] hover:border-[#e63946]/40 hover:bg-[#e63946]/[0.04] transition-colors duration-300 cursor-default"
+              className="group relative rounded-2xl p-7 border border-white/8 bg-white/[0.02] hover:border-[#e63946]/40 hover:bg-[#e63946]/[0.04] hover:shadow-[0_0_20px_rgba(230,57,70,0.06)] transition-all duration-300 cursor-default"
             >
               {/* 아이콘 */}
               <div className="text-[#e63946] mb-5 transition-transform duration-300 group-hover:scale-110 origin-left">
@@ -89,7 +89,7 @@ export default function ServicesSection() {
               <h3 className="text-white font-bold text-lg mb-3 leading-snug">
                 {service.title}
               </h3>
-              <p className="text-[#888888] text-sm leading-relaxed">
+              <p className="text-[#999999] text-sm leading-relaxed">
                 {service.description}
               </p>
 

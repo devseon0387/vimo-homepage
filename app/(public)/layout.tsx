@@ -1,5 +1,4 @@
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 
 export default function PublicLayout({
@@ -12,7 +11,6 @@ export default function PublicLayout({
       <CustomCursor />
       <Navbar />
       <main>{children}</main>
-      <Footer />
     </>
   );
 }

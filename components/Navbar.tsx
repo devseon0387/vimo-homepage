@@ -29,7 +29,7 @@ export default function Navbar() {
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-[#0a0a0a]/90 backdrop-blur-xl border-b border-white/8 shadow-lg shadow-black/30"
+          ? "bg-[#0a0a0a]/90 backdrop-blur-2xl border-b border-white/8 shadow-lg shadow-black/30"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -68,7 +68,7 @@ export default function Navbar() {
                   {pathname === link.href && (
                     <motion.div
                       layoutId="nav-indicator"
-                      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#e63946]"
+                      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-0.5 rounded-full bg-[#e63946]"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -97,9 +97,10 @@ export default function Navbar() {
 
           {/* 모바일 햄버거 */}
           <button
-            className="md:hidden flex flex-col gap-1.5 p-2"
+            className="md:hidden flex flex-col gap-1.5 p-2.5 min-w-[44px] min-h-[44px] items-center justify-center"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="메뉴 열기"
+            aria-label={isOpen ? "메뉴 닫기" : "메뉴 열기"}
+            aria-expanded={isOpen}
           >
             <motion.span
               animate={isOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}

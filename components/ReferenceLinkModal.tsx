@@ -68,22 +68,23 @@ export default function ReferenceLinkModal({ initial, onConfirm, onClose }: Prop
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 16 }}
         transition={{ type: "spring", stiffness: 380, damping: 30 }}
-        className="relative bg-surface border border-white/10 rounded-2xl w-full max-w-md shadow-2xl shadow-black/60"
+        data-cursor-light
+        className="relative bg-[#f5f5f5] border border-black/5 rounded-2xl w-full max-w-md shadow-2xl shadow-black/20 text-[#1a1a1a]"
       >
         {/* Header */}
         <div className="flex items-start justify-between px-6 pt-6 pb-5">
           <div>
-            <h2 className="font-semibold text-[17px]">레퍼런스 링크 추가</h2>
-            <p className="text-muted text-xs mt-1">
+            <h2 className="font-semibold text-[17px] text-[#1a1a1a]">레퍼런스 링크 추가</h2>
+            <p className="text-[#888] text-xs mt-1">
               참고할 링크를 붙여넣어 주세요&nbsp;
-              <span className={`font-medium ${filledCount >= MAX ? "text-accent" : "text-muted"}`}>
+              <span className={`font-medium ${filledCount >= MAX ? "text-accent" : "text-[#888]"}`}>
                 ({filledCount}/{MAX})
               </span>
             </p>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 text-muted hover:text-foreground transition-colors -mt-1"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-black/5 text-[#aaa] hover:text-[#333] transition-colors -mt-1"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -99,7 +100,7 @@ export default function ReferenceLinkModal({ initial, onConfirm, onClose }: Prop
               <div className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
                 <svg
                   className={`w-4 h-4 transition-colors duration-200 ${
-                    focusedIndex === i || links[i] ? "text-accent" : "text-muted/40"
+                    focusedIndex === i || links[i] ? "text-accent" : "text-[#bbb]"
                   }`}
                   fill="none" stroke="currentColor" viewBox="0 0 24 24"
                 >
@@ -117,12 +118,12 @@ export default function ReferenceLinkModal({ initial, onConfirm, onClose }: Prop
                 onFocus={() => setFocusedIndex(i)}
                 onBlur={() => setFocusedIndex(null)}
                 placeholder={i === 0 ? "https://youtube.com/watch?v=..." : "https://..."}
-                className={`w-full bg-white/[0.03] border rounded-xl pl-10 pr-10 py-3 text-foreground placeholder:text-muted/40 focus:outline-none transition-all duration-200 text-[14px] ${
+                className={`w-full bg-white border rounded-xl pl-10 pr-10 py-3 text-[#1a1a1a] placeholder:text-[#999] focus:outline-none transition-all duration-200 text-[14px] ${
                   focusedIndex === i
-                    ? "border-accent/60 bg-white/[0.05]"
+                    ? "border-accent/60 bg-white"
                     : links[i]
-                    ? "border-white/20"
-                    : "border-white/10 hover:border-white/20"
+                    ? "border-[#ccc]"
+                    : "border-[#ddd] hover:border-[#bbb]"
                 }`}
               />
 
@@ -134,7 +135,7 @@ export default function ReferenceLinkModal({ initial, onConfirm, onClose }: Prop
                     exit={{ opacity: 0, scale: 0.8 }}
                     type="button"
                     onClick={() => handleClear(i)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted/40 hover:text-muted transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#bbb] hover:text-[#666] transition-colors"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -147,11 +148,11 @@ export default function ReferenceLinkModal({ initial, onConfirm, onClose }: Prop
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-white/5 flex items-center justify-between gap-3">
+        <div className="px-6 py-4 border-t border-black/5 flex items-center justify-between gap-3">
           <AnimatePresence mode="wait">
             {filledCount === 0 ? (
               <motion.p key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                className="text-muted text-xs">입력된 링크가 없습니다</motion.p>
+                className="text-[#888] text-xs">입력된 링크가 없습니다</motion.p>
             ) : (
               <motion.p key="filled" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                 className="text-xs text-accent">{filledCount}개 링크 입력됨</motion.p>
@@ -159,7 +160,7 @@ export default function ReferenceLinkModal({ initial, onConfirm, onClose }: Prop
           </AnimatePresence>
           <div className="flex gap-2">
             <button type="button" onClick={onClose}
-              className="px-4 py-2 rounded-lg text-sm text-muted hover:text-foreground hover:bg-white/5 transition-colors">
+              className="px-4 py-2 rounded-lg text-sm text-[#888] hover:text-[#333] hover:bg-black/5 transition-colors">
               취소
             </button>
             <button type="button"

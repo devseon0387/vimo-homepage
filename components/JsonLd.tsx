@@ -6,7 +6,7 @@ export default function JsonLd() {
     alternateName: "비디오모먼트",
     url: "https://videomoment.kr",
     description:
-      "광고, 뮤직비디오, 기업홍보 영상까지 — 클라이언트의 이야기를 시네마틱 영상으로 담아냅니다.",
+      "기업홍보, 정보성 콘텐츠, 예능형 콘텐츠, 모션그래픽까지 — 기획부터 완성까지 함께하는 영상 제작 프로덕션.",
     address: {
       "@type": "PostalAddress",
       addressLocality: "서울특별시",
@@ -23,10 +23,10 @@ export default function JsonLd() {
     ],
     knowsAbout: [
       "영상 제작",
-      "광고 영상",
-      "뮤직비디오",
       "기업홍보 영상",
-      "다큐멘터리",
+      "정보성 콘텐츠",
+      "예능형 콘텐츠",
+      "모션그래픽",
     ],
   };
 

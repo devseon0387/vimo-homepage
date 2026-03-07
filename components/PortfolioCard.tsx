@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { PortfolioItem } from "@/data/portfolio";
+import { PortfolioItem, getYoutubeThumbnail } from "@/data/portfolio";
 
 interface PortfolioCardProps {
   item: PortfolioItem;
@@ -15,6 +16,8 @@ export default function PortfolioCard({
   onSelect,
   index = 0,
 }: PortfolioCardProps) {
+  const [imgSrc, setImgSrc] = useState(getYoutubeThumbnail(item.youtube_url));
+
   return (
     <motion.button
       initial={{ opacity: 0 }}
@@ -31,11 +34,12 @@ export default function PortfolioCard({
         {/* Thumbnail */}
         <div className="relative aspect-video overflow-hidden">
           <Image
-            src={item.thumbnail}
+            src={imgSrc}
             alt={item.title}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-[1.06]"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            onError={() => setImgSrc(getYoutubeThumbnail(item.youtube_url, "hq"))}
           />
           {/* Gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

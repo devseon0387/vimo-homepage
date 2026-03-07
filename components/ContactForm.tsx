@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { PortfolioItem } from "@/data/portfolio";
+import { supabase } from "@/lib/supabase";
 import CustomSelect from "./CustomSelect";
 import PortfolioReferenceModal from "./PortfolioReferenceModal";
 import ReferenceLinkModal from "./ReferenceLinkModal";
@@ -125,30 +126,24 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
     if (!validateStep3()) return;
     setIsSubmitting(true);
     const filledRefs = formData.references.filter(Boolean);
-    const portfolioRefStr =
+    const portfolioRefArr =
       portfolioRefs.length > 0
-        ? portfolioRefs.map((p) => `[${p.category}] ${p.title} (${p.client})`).join("\n")
-        : "없음";
-    try {
-      const emailjs = (await import("@emailjs/browser")).default;
-      await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "YOUR_SERVICE_ID",
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "YOUR_TEMPLATE_ID",
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          phone: formData.phone,
-          project_type: formData.projectType,
-          budget: formData.budget || "미정",
-          referral_source: formData.referralSource || "미입력",
-          portfolio_references: portfolioRefStr,
-          extra_references: filledRefs.length > 0 ? filledRefs.join("\n") : "없음",
-          message: formData.message,
-        },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "YOUR_PUBLIC_KEY"
-      );
-    } catch {
-      // EmailJS 전송 실패
+        ? portfolioRefs.map((p) => `[${p.category}] ${p.title} (${p.client})`)
+        : [];
+
+    const { error } = await supabase.from("inquiries").insert({
+      name: formData.name,
+      email: formData.email || null,
+      phone: formData.phone,
+      project_type: formData.projectType,
+      budget: formData.budget || null,
+      referral_source: formData.referralSource || null,
+      portfolio_references: portfolioRefArr,
+      references_links: filledRefs,
+      message: formData.message,
+    });
+
+    if (error) {
       setIsSubmitting(false);
       setErrors({ submit: "전송에 실패했습니다. 다시 시도해주세요." });
       return;
@@ -158,30 +153,31 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
   };
 
   const inputClass = (name: string) =>
-    `w-full bg-white/[0.03] border rounded-lg px-4 py-3 text-foreground placeholder:text-muted/40 focus:outline-none transition-all duration-200 text-base ${
+    `w-full border rounded-lg px-4 py-3 text-[#1a1a1a] placeholder:text-[#999] focus:outline-none transition-all duration-200 text-base bg-white ${
       errors[name]
-        ? "border-red-500/60 bg-red-500/[0.03]"
+        ? "border-red-500/60"
         : focusedField === name
-        ? "border-accent/60 bg-white/[0.05]"
-        : "border-white/10 hover:border-white/20"
+        ? "border-accent/60"
+        : "border-[#ddd] hover:border-[#bbb]"
     }`;
 
-  const labelClass = "block text-xs font-medium text-muted uppercase tracking-wider mb-2";
+  const labelClass = "block text-xs font-medium text-[#555] uppercase tracking-wider mb-2";
   const filledRefCount = formData.references.filter(Boolean).length;
   const progressPct = step >= TOTAL_STEPS ? 100 : (step / TOTAL_STEPS) * 100;
 
   return (
     <>
+    <motion.div layout transition={{ layout: { type: "spring", stiffness: 260, damping: 30 } }} className="relative">
       {/* Progress bar */}
       {step < 4 && (
         <div className="mb-6">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-muted tabular-nums">{step + 1} / {TOTAL_STEPS}</span>
+            <span className="text-xs text-[#888] tabular-nums">{step + 1} / {TOTAL_STEPS}</span>
             {step > 0 && (
               <button
                 type="button"
                 onClick={() => goToStep(step - 1)}
-                className="text-xs text-muted/50 hover:text-muted transition-colors flex items-center gap-1"
+                className="text-xs text-[#999] hover:text-[#555] transition-colors flex items-center gap-1"
               >
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -190,7 +186,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
               </button>
             )}
           </div>
-          <div className="h-0.5 bg-white/5 rounded-full overflow-hidden">
+          <div className="h-0.5 bg-black/5 rounded-full overflow-hidden">
             <motion.div
               className="h-full bg-accent rounded-full"
               initial={false}
@@ -201,16 +197,17 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
         </div>
       )}
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="popLayout">
 
         {/* ── STEP 0: 기본 정보 ── */}
         {step === 0 && (
           <motion.div
             key="step0"
+            layout
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -24 }}
-            transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 }, exit: { duration: 0.15 } }}
             className="flex flex-col gap-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -267,10 +264,11 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
         {step === 1 && (
           <motion.div
             key="step1"
+            layout
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -24 }}
-            transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 }, exit: { duration: 0.15 } }}
             className="flex flex-col gap-4"
           >
             {/* 포트폴리오 레퍼런스 */}
@@ -279,7 +277,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
                 <label className={labelClass + " mb-0"}>
                   포트폴리오 레퍼런스
                 </label>
-                <span className="text-xs text-muted">
+                <span className="text-xs text-[#888]">
                   {portfolioRefs.length > 0 ? <span className="text-accent">{portfolioRefs.length}</span> : "0"}
                   /{MAX_PORTFOLIO}
                 </span>
@@ -298,12 +296,12 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={item.thumbnail} alt={item.title} className="w-6 h-6 rounded object-cover shrink-0" />
                         <div className="min-w-0">
-                          <p className="text-[12px] font-medium leading-tight line-clamp-1">{item.title}</p>
-                          <p className="text-[10px] text-muted leading-tight">{item.category}</p>
+                          <p className="text-[12px] font-medium leading-tight line-clamp-1 text-[#1a1a1a]">{item.title}</p>
+                          <p className="text-[10px] text-[#888] leading-tight">{item.category}</p>
                         </div>
                         <button type="button"
                           onClick={() => setPortfolioRefs((prev) => prev.filter((p) => p.id !== item.id))}
-                          className="ml-1 text-muted/60 hover:text-accent transition-colors shrink-0"
+                          className="ml-1 text-[#aaa] hover:text-accent transition-colors shrink-0"
                         >
                           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
@@ -318,8 +316,8 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
                 disabled={portfolioRefs.length >= MAX_PORTFOLIO}
                 className={`w-full flex items-center justify-center gap-2 border border-dashed rounded-lg py-3 text-sm transition-all duration-200 ${
                   portfolioRefs.length >= MAX_PORTFOLIO
-                    ? "border-white/10 text-muted/30 cursor-not-allowed"
-                    : "border-white/15 text-muted hover:border-accent/40 hover:text-accent hover:bg-accent/5"
+                    ? "border-[#ddd] text-[#ccc] cursor-not-allowed"
+                    : "border-[#ccc] text-[#888] hover:border-accent/40 hover:text-accent hover:bg-accent/5"
                 }`}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -352,7 +350,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
                 )}
               </AnimatePresence>
               <button type="button" onClick={() => setLinkModalOpen(true)}
-                className="w-full flex items-center justify-center gap-2 border border-dashed rounded-lg py-3 text-sm transition-all duration-200 border-white/15 text-muted hover:border-accent/40 hover:text-accent hover:bg-accent/5"
+                className="w-full flex items-center justify-center gap-2 border border-dashed rounded-lg py-3 text-sm transition-all duration-200 border-[#ccc] text-[#888] hover:border-accent/40 hover:text-accent hover:bg-accent/5"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -369,7 +367,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
               <button
                 type="button"
                 onClick={() => goToStep(2)}
-                className="flex-1 py-3 rounded-lg text-sm text-muted hover:text-foreground hover:bg-white/5 transition-colors border border-white/10"
+                className="flex-1 py-3 rounded-lg text-sm text-[#888] hover:text-[#333] hover:bg-black/5 transition-colors border border-[#ddd]"
               >
                 건너뛰기
               </button>
@@ -393,10 +391,11 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
         {step === 2 && (
           <motion.div
             key="step2"
+            layout
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -24 }}
-            transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 }, exit: { duration: 0.15 } }}
             className="flex flex-col gap-5"
           >
             <div>
@@ -447,10 +446,11 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
         {step === 3 && (
           <motion.div
             key="step3"
+            layout
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -24 }}
-            transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 }, exit: { duration: 0.15 } }}
             className="flex flex-col gap-5"
           >
             {/* 이메일 + 연락처 */}
@@ -504,7 +504,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
                     className={`flex items-center gap-2.5 px-4 py-3 rounded-xl border text-sm transition-all duration-200 ${
                       formData.referralSource === opt.value
                         ? "bg-accent/10 border-accent/50 text-accent"
-                        : "bg-white/[0.03] border-white/10 text-muted hover:border-white/25 hover:text-foreground"
+                        : "bg-white border-[#ddd] text-[#666] hover:border-[#bbb] hover:text-[#333]"
                     }`}
                   >
                     <span className="text-base">{opt.emoji}</span>
@@ -567,9 +567,10 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
         {step === 4 && (
           <motion.div
             key="step4"
+            layout
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 } }}
             className="py-8 flex flex-col items-center text-center"
           >
             <motion.div
@@ -593,8 +594,8 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.4 }}
             >
-              <h2 className="text-xl font-bold mb-2">문의해 주셔서 감사해요! 🎉</h2>
-              <p className="text-muted text-sm leading-relaxed">
+              <h2 className="text-xl font-bold mb-2 text-[#1a1a1a]">문의해 주셔서 감사해요! 🎉</h2>
+              <p className="text-[#888] text-sm leading-relaxed">
                 내용을 꼼꼼히 확인하고<br />빠르게 연락 드릴게요
               </p>
               <button
@@ -613,7 +614,9 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
         )}
 
       </AnimatePresence>
+    </motion.div>
 
+    <AnimatePresence>
       {modalOpen && (
         <PortfolioReferenceModal
           selected={portfolioRefs}
@@ -621,7 +624,9 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
           onClose={() => setModalOpen(false)}
         />
       )}
+    </AnimatePresence>
 
+    <AnimatePresence>
       {linkModalOpen && (
         <ReferenceLinkModal
           initial={formData.references}
@@ -629,6 +634,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
           onClose={() => setLinkModalOpen(false)}
         />
       )}
+    </AnimatePresence>
     </>
   );
 }

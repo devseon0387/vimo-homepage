@@ -3,24 +3,26 @@
 import { useState, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { PortfolioItem, Category, categories } from "@/data/portfolio";
+import { PortfolioItem, Category } from "@/data/portfolio";
 import CategoryFilter from "./CategoryFilter";
 import PortfolioCard from "./PortfolioCard";
 import VideoModal from "./VideoModal";
 
 interface PortfolioGridProps {
   items: PortfolioItem[];
+  categories?: string[];
   showFilter?: boolean;
 }
 
 export default function PortfolioGrid({
   items,
+  categories = ["전체"],
   showFilter = true,
 }: PortfolioGridProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const paramCategory = searchParams.get("category") as Category | null;
-  const initialCategory = paramCategory && categories.includes(paramCategory) ? paramCategory : "전체";
+  const initialCategory = paramCategory && categories.includes(paramCategory as string) ? paramCategory : "전체";
 
   const [selectedCategory, setSelectedCategory] = useState<Category>(initialCategory);
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
@@ -79,7 +81,12 @@ export default function PortfolioGrid({
         </div>
       )}
 
-      <VideoModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+      <VideoModal
+        item={selectedItem}
+        items={filteredItems}
+        onClose={() => setSelectedItem(null)}
+        onNavigate={setSelectedItem}
+      />
     </>
   );
 }

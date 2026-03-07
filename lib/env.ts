@@ -1,8 +1,6 @@
-// 서버 전용 환경 변수 검증 — 앱 시작 시 누락된 변수를 즉시 감지
 const requiredServerEnvs = [
-  "AUTH_SECRET",
-  "ADMIN_ID",
-  "ADMIN_PASSWORD",
+  "NEXT_PUBLIC_SUPABASE_URL",
+  "NEXT_PUBLIC_SUPABASE_ANON_KEY",
 ] as const;
 
 export function validateEnv() {

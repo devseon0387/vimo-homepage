@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import MotionWrapper from "./animations/MotionWrapper";
 import { staggerContainer, staggerItem } from "./animations/MotionWrapper";
@@ -18,11 +19,24 @@ export default function Footer() {
         >
           {/* Company Info */}
           <motion.div variants={staggerItem}>
-            <h3 className="text-lg font-bold mb-4">
-              VIDEO<span className="text-accent">MOMENT</span>
-            </h3>
+            <div className="flex items-center gap-2 mb-4">
+              <Image
+                src="/logo-vm.png"
+                alt="VideoMoment"
+                width={120}
+                height={40}
+                className="h-7 w-auto"
+              />
+              <Image
+                src="/logo-text.png"
+                alt="VIDEOMOMENT"
+                width={960}
+                height={111}
+                className="h-4 w-auto"
+              />
+            </div>
             <p className="text-muted/80 text-sm leading-relaxed">
-              순간을 영상으로, 감동을 현실로.
+              영상 제작의 모든 순간, 비디오모먼트.
               <br />
               비디오모먼트는 브랜드의 이야기를
               <br />
@@ -39,6 +53,7 @@ export default function Footer() {
               {[
                 { href: "/", label: "홈" },
                 { href: "/portfolio", label: "포트폴리오" },
+                { href: "/privacy", label: "개인정보처리방침" },
                 { href: "/contact", label: "문의하기" },
               ].map((link) => (
                 <li key={link.href}>

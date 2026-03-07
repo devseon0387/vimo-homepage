@@ -30,8 +30,19 @@ export default function CustomCursor() {
     let ringX  = -200, ringY  = -200;
     let rafId: number;
     let hovering = false;
+    let inLight  = false;
     let dotCurrent = DOT_DEFAULT;
     let dotTarget  = DOT_DEFAULT;
+
+    const ACCENT = "#f94000";
+    const WHITE  = "white";
+    const WHITE_RING = "rgba(255, 255, 255, 0.75)";
+    const ACCENT_RING = "rgba(249, 64, 0, 0.75)";
+
+    const setColor = (light: boolean) => {
+      dot.style.backgroundColor = light ? ACCENT : WHITE;
+      ring.style.borderColor    = light ? ACCENT_RING : WHITE_RING;
+    };
 
     const setDot = (size: number) => {
       dot.style.width      = `${size}px`;
@@ -53,21 +64,36 @@ export default function CustomCursor() {
       mouseX = e.clientX;
       mouseY = e.clientY;
       dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+
+      const nowLight = !!(e.target as HTMLElement).closest("[data-cursor-light]");
+      if (nowLight !== inLight) {
+        inLight = nowLight;
+        setColor(inLight);
+      }
+
       startRaf();
     };
 
     const onMouseOver = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest(
+      const el = (e.target as HTMLElement).closest(
         'a, button, input, textarea, select, [role="button"], [data-cursor="hover"]'
-      )) {
+      );
+      if (el) {
         if (!hovering) { hovering = true; applyHover(); }
+        // 주황 배경 버튼 위에서는 흰색 커서로 복귀
+        if (inLight && el.classList.contains("text-white")) {
+          setColor(false);
+        }
       }
     };
     const onMouseOut = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest(
+      const el = (e.target as HTMLElement).closest(
         'a, button, input, textarea, select, [role="button"], [data-cursor="hover"]'
-      )) {
+      );
+      if (el) {
         if (hovering) { hovering = false; applyDefault(); }
+        // 버튼에서 벗어나면 라이트 영역이면 다시 주황색으로
+        if (inLight) setColor(true);
       }
     };
 
@@ -159,7 +185,7 @@ export default function CustomCursor() {
           backgroundColor: "white",
           pointerEvents:   "none",
           zIndex:          99999,
-          transition:      "opacity 0.25s ease",
+          transition:      "opacity 0.25s ease, background-color 0.2s ease",
           willChange:      "transform, width, height",
         }}
       />
@@ -180,7 +206,7 @@ export default function CustomCursor() {
           pointerEvents:"none",
           zIndex:       99998,
           opacity:      0.5,
-          transition:   "opacity 0.2s ease",
+          transition:   "opacity 0.2s ease, border-color 0.2s ease",
           willChange:   "transform",
         }}
       />

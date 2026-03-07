@@ -7,26 +7,26 @@ import ContactForm from "./ContactForm";
 
 const steps = [
   {
-    badge: "Contact Us",
-    lines: ["프로젝트에 대해", "이야기해주세요"],
+    badge: "반가워요 👋",
+    lines: ["먼저, 기본 정보를", "알려주세요"],
     accent: 1,
     sub: "",
   },
   {
-    badge: "✓ 시작했어요",
-    lines: ["어떤 느낌의", "영상인가요?"],
+    badge: "좋아요 ✓",
+    lines: ["원하는 느낌의", "영상이 있나요?"],
     accent: 1,
     sub: "레퍼런스가 있다면 추가해주세요.\n없으면 건너뛰어도 괜찮아요.",
   },
   {
-    badge: "✓ 잘 되고 있어요",
-    lines: ["프로젝트를", "알려주세요"],
+    badge: "잘 하고 있어요 ✓",
+    lines: ["어떤 영상을", "만들고 싶으세요?"],
     accent: 1,
     sub: "구체적일수록 더 잘\n도와드릴 수 있어요.",
   },
   {
-    badge: "거의 다 왔어요!",
-    lines: ["마지막으로", "연락처를 남겨주세요"],
+    badge: "마지막이에요!",
+    lines: ["거의 다 왔어요!", "연락처만 남겨주세요"],
     accent: 1,
     sub: "빠른 시일 내에 연락드리겠습니다.",
   },
@@ -93,7 +93,9 @@ export default function ContactPageContent() {
           opacity: { delay: 0.2, duration: 0.6 },
           y: { delay: 0.2, duration: 0.6 },
         }}
-        className="bg-surface border border-white/5 rounded-2xl p-8 sm:p-10 flex flex-col justify-center min-h-[260px]"
+        data-cursor-light
+        style={{ colorScheme: "light" }}
+        className="bg-[#f5f5f5] border border-black/5 rounded-2xl p-8 sm:p-10 flex flex-col justify-center min-h-[260px] text-[#1a1a1a]"
       >
         <ContactForm onStepChange={setCurrentStep} />
       </motion.div>

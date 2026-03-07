@@ -18,9 +18,9 @@ export default function Error({
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center px-4 bg-[#0a0a0a] text-center">
-      <div className="w-16 h-16 rounded-full bg-[#e63946]/15 flex items-center justify-center mb-6">
+      <div className="w-16 h-16 rounded-full bg-[#f94000]/15 flex items-center justify-center mb-6">
         <svg
-          className="w-8 h-8 text-[#e63946]"
+          className="w-8 h-8 text-[#f94000]"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -41,7 +41,7 @@ export default function Error({
       </p>
       <button
         onClick={reset}
-        className="inline-block px-8 py-3.5 bg-[#e63946] hover:bg-[#c1121f] text-white font-medium rounded-full transition-colors duration-300"
+        className="inline-block px-8 py-3.5 bg-[#f94000] hover:bg-[#d93800] text-white font-medium rounded-full transition-colors duration-300"
       >
         다시 시도하기
       </button>

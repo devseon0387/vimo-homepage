@@ -19,19 +19,19 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://videomoment.kr";
 
 export const metadata: Metadata = {
   title: {
-    default: "VideoMoment | 순간을 영상으로, 감동을 현실로",
+    default: "VideoMoment | 영상 제작의 모든 순간, 비디오모먼트",
     template: "%s | VideoMoment",
   },
   description:
-    "비디오모먼트는 브랜드의 이야기를 시네마틱 영상으로 만들어 잊을 수 없는 순간을 선사합니다. 광고, 뮤직비디오, 기업홍보 영상 제작.",
+    "비디오모먼트는 기업홍보, 정보성 콘텐츠, 예능형 콘텐츠, 모션그래픽까지 기획부터 완성까지 함께하는 영상 제작 프로덕션입니다.",
   metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
     locale: "ko_KR",
     siteName: "VideoMoment",
-    title: "VideoMoment | 순간을 영상으로, 감동을 현실로",
+    title: "VideoMoment | 영상 제작의 모든 순간, 비디오모먼트",
     description:
-      "광고, 뮤직비디오, 기업홍보 영상까지 — 클라이언트의 이야기를 시네마틱 영상으로 담아냅니다.",
+      "기업홍보, 정보성 콘텐츠, 예능형 콘텐츠, 모션그래픽까지 — 기획부터 완성까지 함께합니다.",
     url: SITE_URL,
     images: [
       {
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VideoMoment | 순간을 영상으로, 감동을 현실로",
+    title: "VideoMoment | 영상 제작의 모든 순간, 비디오모먼트",
     description:
-      "광고, 뮤직비디오, 기업홍보 영상까지 — 클라이언트의 이야기를 시네마틱 영상으로 담아냅니다.",
+      "기업홍보, 정보성 콘텐츠, 예능형 콘텐츠, 모션그래픽까지 — 기획부터 완성까지 함께합니다.",
     images: ["/og-image.png"],
   },
   robots: {

@@ -17,7 +17,7 @@ export default function CTASection() {
         <motion.div
           animate={{ scale: [1, 1.15, 1], opacity: [0.12, 0.2, 0.12] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="w-[min(500px,80vw)] h-[min(500px,80vw)] rounded-full bg-[#e63946] blur-[120px]"
+          className="w-[min(500px,80vw)] h-[min(500px,80vw)] rounded-full bg-[#f94000] blur-[120px]"
         />
       </div>
 
@@ -31,12 +31,12 @@ export default function CTASection() {
         className="relative max-w-3xl mx-auto rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm p-6 sm:p-10 lg:p-14 text-center"
       >
         {/* 카드 모서리 악센트 */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-px bg-gradient-to-r from-transparent via-[#e63946]/60 to-transparent" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-px bg-gradient-to-r from-transparent via-[#f94000]/60 to-transparent" />
 
         <motion.span
           variants={fadeUp}
           transition={{ delay: 0.1 }}
-          className="text-[#e63946] text-sm font-semibold uppercase tracking-widest mb-6 block"
+          className="text-[#f94000] text-sm font-semibold uppercase tracking-widest mb-6 block"
         >
           Contact Us
         </motion.span>
@@ -47,7 +47,7 @@ export default function CTASection() {
           className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight"
         >
           프로젝트를{" "}
-          <span className="text-[#e63946]">시작</span>
+          <span className="text-[#f94000]">시작</span>
           하세요
         </motion.h2>
 
@@ -69,7 +69,7 @@ export default function CTASection() {
           <MagneticButton>
             <Link
               href="/contact"
-              className="inline-block px-10 py-4 bg-[#e63946] hover:bg-[#c1121f] text-white font-medium rounded-full transition-colors duration-300 text-base"
+              className="inline-block px-10 py-4 bg-[#f94000] hover:bg-[#d93800] text-white font-medium rounded-full transition-colors duration-300 text-base"
             >
               무료 상담 신청하기
             </Link>

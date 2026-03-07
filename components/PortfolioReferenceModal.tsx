@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import Image from "next/image";
 import type { PortfolioItem } from "@/data/portfolio";
+import { getYoutubeThumbnail } from "@/data/portfolio";
+import { supabase } from "@/lib/supabase";
 
 interface Props {
   selected: PortfolioItem[];
@@ -11,11 +13,11 @@ interface Props {
   onClose: () => void;
 }
 
-const CATEGORIES = ["전체", "광고", "뮤직비디오", "기업홍보", "숏폼"];
 const MAX = 3;
 
 export default function PortfolioReferenceModal({ selected, onConfirm, onClose }: Props) {
   const [items, setItems] = useState<PortfolioItem[]>([]);
+  const [categories, setCategories] = useState<string[]>(["전체"]);
   const [localSelected, setLocalSelected] = useState<PortfolioItem[]>(selected);
   const [category, setCategory] = useState("전체");
   const [query, setQuery] = useState("");
@@ -24,26 +26,31 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
-
-    fetch("/api/portfolio", { signal: controller.signal })
-      .then((r) => {
-        if (!r.ok) throw new Error("fetch failed");
-        return r.json();
-      })
-      .then((data) => {
-        setItems(data);
+    let cancelled = false;
+    supabase
+      .from("portfolio_items")
+      .select("*")
+      .eq("is_published", true)
+      .order("display_order", { ascending: true })
+      .order("created_at", { ascending: false })
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        if (error || !data) {
+          setLoading(false);
+          setFetchError(true);
+          return;
+        }
+        const withThumbnails = data.map((item) => ({
+          ...item,
+          thumbnail: getYoutubeThumbnail(item.youtube_url),
+        }));
+        setItems(withThumbnails as PortfolioItem[]);
+        const unique = [...new Set(data.map((item) => item.category as string))].sort();
+        setCategories(["전체", ...unique]);
         setLoading(false);
         setTimeout(() => searchRef.current?.focus(), 100);
-      })
-      .catch(() => {
-        setLoading(false);
-        setFetchError(true);
-      })
-      .finally(() => clearTimeout(timeout));
-
-    return () => controller.abort();
+      });
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
@@ -94,7 +101,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
     });
   };
 
-  const isSelected = (id: number) => localSelected.some((p) => p.id === id);
+  const isSelected = (id: string) => localSelected.some((p) => p.id === id);
   const isFull = localSelected.length >= MAX;
 
   // grid key changes → triggers stagger re-animation
@@ -134,23 +141,24 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
           y: { type: "spring", stiffness: 380, damping: 30 },
         }}
         ref={panelRef}
-        className="relative bg-surface border border-white/10 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl shadow-black/60"
+        data-cursor-light
+        className="relative bg-[#f5f5f5] border border-black/5 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl shadow-black/20 text-[#1a1a1a]"
       >
         {/* Header */}
         <motion.div layout className="px-4 sm:px-6 pt-4 sm:pt-6 pb-4 shrink-0">
           <div className="flex items-start justify-between mb-5">
             <div>
-              <h2 className="font-semibold text-[17px]">레퍼런스 선택</h2>
-              <p className="text-muted text-xs mt-1">
+              <h2 className="font-semibold text-[17px] text-[#1a1a1a]">레퍼런스 선택</h2>
+              <p className="text-[#888] text-xs mt-1">
                 마음에 드는 작업물을 골라주세요&nbsp;
-                <span className={`font-medium ${localSelected.length >= MAX ? "text-accent" : "text-muted"}`}>
+                <span className={`font-medium ${localSelected.length >= MAX ? "text-accent" : "text-[#888]"}`}>
                   ({localSelected.length}/{MAX})
                 </span>
               </p>
             </div>
             <button
               onClick={onClose}
-              className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 text-muted hover:text-foreground transition-colors -mt-1"
+              className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-black/5 text-[#aaa] hover:text-[#333] transition-colors -mt-1"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -161,7 +169,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
           {/* 검색 */}
           <div className="relative mb-4">
             <svg
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/50 pointer-events-none"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#bbb] pointer-events-none"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -175,7 +183,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="제목, 클라이언트 검색..."
-              className="w-full bg-white/[0.04] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-[14px] text-foreground placeholder:text-muted/40 focus:outline-none focus:border-accent/50 focus:bg-white/[0.06] transition-all duration-200"
+              className="w-full bg-white border border-[#ddd] rounded-xl pl-10 pr-4 py-2.5 text-[14px] text-[#1a1a1a] placeholder:text-[#999] focus:outline-none focus:border-accent/50 focus:bg-white transition-all duration-200"
             />
             <AnimatePresence>
               {query && (
@@ -185,7 +193,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
                   exit={{ opacity: 0, scale: 0.8 }}
                   type="button"
                   onClick={() => setQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted/50 hover:text-muted transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#bbb] hover:text-[#666] transition-colors"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -198,12 +206,12 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
           {/* Category Tabs */}
           <LayoutGroup>
             <div className="flex gap-1.5 overflow-x-auto scrollbar-hide">
-              {CATEGORIES.map((cat) => (
+              {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setCategory(cat)}
                   className={`relative shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 ${
-                    category === cat ? "text-white" : "text-muted hover:text-foreground"
+                    category === cat ? "text-white" : "text-[#888] hover:text-[#333]"
                   }`}
                 >
                   {category === cat && (
@@ -221,21 +229,21 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
         </motion.div>
 
         {/* Divider */}
-        <div className="h-px bg-white/5 mx-6" />
+        <div className="h-px bg-black/5 mx-6" />
 
         {/* Grid */}
         <div className="overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 flex-1 min-h-0">
           {loading ? (
-            <div className="flex items-center justify-center h-40 gap-2 text-muted text-sm">
+            <div className="flex items-center justify-center h-40 gap-2 text-[#888] text-sm">
               <motion.span
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                className="inline-block w-4 h-4 border-2 border-white/20 border-t-accent rounded-full"
+                className="inline-block w-4 h-4 border-2 border-black/10 border-t-accent rounded-full"
               />
               불러오는 중...
             </div>
           ) : fetchError ? (
-            <div className="flex flex-col items-center justify-center h-40 text-muted text-sm gap-3">
+            <div className="flex flex-col items-center justify-center h-40 text-[#888] text-sm gap-3">
               <svg className="w-8 h-8 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                   d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
@@ -253,7 +261,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="flex flex-col items-center justify-center h-40 text-muted text-sm gap-2"
+              className="flex flex-col items-center justify-center h-40 text-[#888] text-sm gap-2"
             >
               <svg className="w-8 h-8 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
@@ -281,7 +289,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
                       disabled ? "opacity-35 cursor-not-allowed" : "cursor-pointer"
                     } ${sel
                       ? "ring-2 ring-accent shadow-lg shadow-accent/20"
-                      : "ring-1 ring-white/10 hover:ring-white/30"
+                      : "ring-1 ring-black/10 hover:ring-black/20"
                     }`}
                   >
                     {/* Thumbnail */}
@@ -328,9 +336,9 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
                     </div>
 
                     {/* Info */}
-                    <div className={`p-3 transition-colors duration-200 ${sel ? "bg-accent/10" : "bg-white/[0.03]"}`}>
-                      <p className="text-[13px] font-medium leading-snug line-clamp-1">{item.title}</p>
-                      <p className="text-muted text-[11px] mt-0.5 line-clamp-1">{item.client}</p>
+                    <div className={`p-3 transition-colors duration-200 ${sel ? "bg-accent/10" : "bg-white"}`}>
+                      <p className="text-[13px] font-medium leading-snug line-clamp-1 text-[#1a1a1a]">{item.title}</p>
+                      <p className="text-[#888] text-[11px] mt-0.5 line-clamp-1">{item.client}</p>
                     </div>
                   </motion.button>
                 );
@@ -340,7 +348,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
         </div>
 
         {/* Footer */}
-        <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-white/5 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-black/5 flex items-center justify-between gap-3 shrink-0">
           <AnimatePresence mode="wait">
             {localSelected.length === 0 ? (
               <motion.p
@@ -349,7 +357,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -8 }}
                 transition={{ duration: 0.15 }}
-                className="text-muted text-xs"
+                className="text-[#888] text-xs"
               >
                 선택한 항목이 없습니다
               </motion.p>
@@ -375,7 +383,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg text-sm text-muted hover:text-foreground hover:bg-white/5 transition-colors"
+              className="px-4 py-2 rounded-lg text-sm text-[#888] hover:text-[#333] hover:bg-black/5 transition-colors"
             >
               취소
             </button>

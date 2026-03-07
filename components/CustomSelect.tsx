@@ -88,19 +88,19 @@ export default function CustomSelect({
         onKeyDown={handleKeyDown}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className={`w-full flex items-center justify-between bg-white/[0.03] border rounded-lg px-4 py-3 text-left transition-all duration-200 text-[15px] focus:outline-none ${
+        className={`w-full flex items-center justify-between bg-white border rounded-lg px-4 py-3 text-left transition-all duration-200 text-[15px] focus:outline-none ${
           open
-            ? "border-accent/60 bg-white/[0.05]"
-            : "border-white/10 hover:border-white/20"
+            ? "border-accent/60 bg-white"
+            : "border-[#ddd] hover:border-[#bbb]"
         }`}
       >
-        <span className={selected ? "text-foreground" : "text-muted/40"}>
+        <span className={selected ? "text-[#1a1a1a]" : "text-[#999]"}>
           {selected ? selected.label : placeholder}
         </span>
         <motion.svg
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.2 }}
-          className="w-4 h-4 text-muted shrink-0 ml-2"
+          className="w-4 h-4 text-[#999] shrink-0 ml-2"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -122,7 +122,7 @@ export default function CustomSelect({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute z-50 mt-1.5 w-full bg-surface border border-white/10 rounded-xl overflow-hidden shadow-xl shadow-black/40"
+            className="absolute z-50 mt-1.5 w-full bg-white border border-[#ddd] rounded-xl overflow-hidden shadow-xl shadow-black/10"
           >
             {options.map((option, idx) => {
               const isSelected = option.value === value;
@@ -139,8 +139,8 @@ export default function CustomSelect({
                       isSelected
                         ? "text-accent bg-accent/10"
                         : isFocused
-                        ? "text-foreground bg-white/5"
-                        : "text-foreground hover:bg-white/5"
+                        ? "text-[#1a1a1a] bg-black/5"
+                        : "text-[#1a1a1a] hover:bg-black/5"
                     }`}
                   >
                     {option.label}

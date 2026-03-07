@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import type { PortfolioItem } from "@/data/portfolio";
+import { getYoutubeThumbnail } from "@/data/portfolio";
 import VideoModal from "@/components/VideoModal";
 
 const fadeUp = {
@@ -26,6 +27,8 @@ function TiltCard({
 }) {
   const cardRef = useRef<HTMLButtonElement>(null);
   const [canHover, setCanHover] = useState(true);
+  const [imgSrc, setImgSrc] = useState(getYoutubeThumbnail(item.youtube_url));
+  const handleImgError = useCallback(() => setImgSrc(getYoutubeThumbnail(item.youtube_url, "hq")), [item.youtube_url]);
 
   useEffect(() => {
     setCanHover(window.matchMedia("(hover: hover)").matches);
@@ -77,10 +80,11 @@ function TiltCard({
         }}
         className="group relative w-full aspect-video rounded-2xl overflow-hidden text-left focus:outline-none"
       >
-        {item.thumbnail ? (
+        {imgSrc ? (
           <Image
-            src={item.thumbnail}
+            src={imgSrc}
             alt={item.title}
+            onError={handleImgError}
             fill
             draggable={false}
             sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 640px"
@@ -116,7 +120,7 @@ function TiltCard({
 
         {/* 카드 정보 */}
         <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
-          <span className="text-[#e63946] text-xs font-semibold uppercase tracking-widest">
+          <span className="text-[#f94000] text-xs font-semibold uppercase tracking-widest">
             {item.category}
           </span>
           <h3 className="text-white text-xl font-bold mt-1 leading-snug">
@@ -146,11 +150,11 @@ export default function HomePortfolioSection({ items }: { items: PortfolioItem[]
             transition={{ duration: 0.7 }}
             className="text-center mb-16"
           >
-            <span className="text-[#e63946] text-sm font-semibold uppercase tracking-widest mb-4 block">
+            <span className="text-[#f94000] text-sm font-semibold uppercase tracking-widest mb-4 block">
               Portfolio
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">
-              대표 <span className="text-[#e63946]">작품</span>
+              대표 <span className="text-[#f94000]">작품</span>
             </h2>
           </motion.div>
 
@@ -177,7 +181,7 @@ export default function HomePortfolioSection({ items }: { items: PortfolioItem[]
           >
             <Link
               href="/portfolio"
-              className="inline-block px-8 py-3.5 border border-white/20 hover:border-[#e63946] hover:text-[#e63946] text-white/70 font-medium rounded-full transition-all duration-300"
+              className="inline-block px-8 py-3.5 border border-white/20 hover:border-[#f94000] hover:text-[#f94000] text-white/70 font-medium rounded-full transition-all duration-300"
             >
               전체 포트폴리오 보기
             </Link>
@@ -186,7 +190,12 @@ export default function HomePortfolioSection({ items }: { items: PortfolioItem[]
         </div>
       </section>
 
-      <VideoModal item={selected} onClose={() => setSelected(null)} />
+      <VideoModal
+        item={selected}
+        items={items}
+        onClose={() => setSelected(null)}
+        onNavigate={setSelected}
+      />
     </>
   );
 }

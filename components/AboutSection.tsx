@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react";
 import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
 
 const STATS = [
-  { value: "150+", label: "완성 프로젝트" },
-  { value: "50+",  label: "브랜드 파트너" },
+  { value: "3000+", label: "완성 프로젝트" },
+  { value: "200+", label: "기업/관공서 제작" },
+  { value: "15+",  label: "누적 클라이언트" },
   { value: "8년",  label: "업계 경력"     },
-  { value: "15+",  label: "수상 경력"     },
 ];
 
 const fadeUp = {
@@ -50,9 +50,9 @@ function StatCard({ value, label, delay }: { value: string; label: string; delay
       transition={{ duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
       whileHover={{ y: -4 }}
       className="group rounded-2xl p-6 border border-white/8 bg-white/[0.03] text-center
-                 hover:border-[#e63946]/40 hover:bg-[#e63946]/[0.05] transition-colors duration-300 cursor-default"
+                 hover:border-[#f94000]/40 hover:bg-[#f94000]/[0.05] transition-colors duration-300 cursor-default"
     >
-      <motion.p className="text-4xl font-bold text-[#e63946] mb-1 transition-transform duration-300">
+      <motion.p className="text-4xl font-bold text-[#f94000] mb-1 transition-transform duration-300">
         {isNaN(num) ? value : rounded}
       </motion.p>
       <p className="text-[#999999] text-sm group-hover:text-white/60 transition-colors duration-300">{label}</p>
@@ -74,16 +74,16 @@ export default function AboutSection() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
           >
-            <span className="text-[#e63946] text-sm font-semibold uppercase tracking-widest mb-4 block">
+            <span className="text-[#f94000] text-sm font-semibold uppercase tracking-widest mb-4 block">
               About Us
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight">
               우리는<br />
-              <span className="text-[#e63946]">비디오모먼트</span>입니다
+              <span className="text-[#f94000]">비디오모먼트</span>입니다
             </h2>
             <p className="text-[#999999] text-lg leading-relaxed">
-              광고, 뮤직비디오, 기업홍보 영상까지 —<br />
-              클라이언트의 이야기를 시네마틱 영상으로 담아냅니다.
+              기업홍보, 정보성 콘텐츠, 예능형 콘텐츠, 모션그래픽까지 —<br />
+              기획부터 완성까지, 영상의 모든 과정을 함께합니다.
             </p>
           </motion.div>
 

@@ -3,8 +3,8 @@
 @theme inline {
   --color-background: #0a0a0a;
   --color-foreground: #ededed;
-  --color-accent: #e63946;
-  --color-accent-hover: #ff4d5a;
+  --color-accent: #f94000;
+  --color-accent-hover: #ff5a1f;
   --color-surface: #1a1a1a;
   --color-surface-light: #2a2a2a;
   --color-muted: #888888;
@@ -71,6 +71,17 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* 브라우저 autofill 배경 강제 흰색 유지 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+  -webkit-text-fill-color: #1a1a1a !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 /* Custom scrollbar */

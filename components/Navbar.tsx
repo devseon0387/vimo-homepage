@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -37,14 +38,22 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
 
           {/* 로고 */}
-          <Link href="/" className="flex items-center gap-1 group">
-            <span className="text-lg font-black tracking-tight text-white transition-opacity duration-300 group-hover:opacity-80">
-              VIDEO
-            </span>
-            <span className="w-1 h-1 rounded-full bg-[#e63946] mb-0.5 flex-shrink-0" />
-            <span className="text-lg font-black tracking-tight text-[#e63946] transition-opacity duration-300 group-hover:opacity-80">
-              MOMENT
-            </span>
+          <Link href="/" className="flex items-center gap-2 group">
+            <Image
+              src="/logo-vm.png"
+              alt="VideoMoment"
+              width={120}
+              height={40}
+              className="h-7 w-auto transition-opacity duration-300 group-hover:opacity-80"
+              priority
+            />
+            <Image
+              src="/logo-text.png"
+              alt="VIDEOMOMENT"
+              width={960}
+              height={111}
+              className="h-4 w-auto transition-opacity duration-300 group-hover:opacity-80"
+            />
           </Link>
 
           {/* 데스크탑 메뉴 */}
@@ -68,7 +77,7 @@ export default function Navbar() {
                   {pathname === link.href && (
                     <motion.div
                       layoutId="nav-indicator"
-                      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-0.5 rounded-full bg-[#e63946]"
+                      className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-0.5 rounded-full bg-[#f94000]"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -86,8 +95,8 @@ export default function Navbar() {
                 href="/contact"
                 className={`ml-2 px-5 py-2 text-sm font-medium rounded-full border transition-all duration-300 ${
                   pathname === "/contact"
-                    ? "bg-[#e63946] border-[#e63946] text-white"
-                    : "border-white/20 text-white/70 hover:border-[#e63946] hover:text-[#e63946]"
+                    ? "bg-[#f94000] border-[#f94000] text-white"
+                    : "border-white/20 text-white/70 hover:border-[#f94000] hover:text-[#f94000]"
                 }`}
               >
                 문의하기
@@ -145,7 +154,7 @@ export default function Navbar() {
                     onClick={() => setIsOpen(false)}
                     className={`block py-3 px-4 rounded-xl text-base font-medium transition-all ${
                       pathname === link.href
-                        ? "text-[#e63946] bg-[#e63946]/10"
+                        ? "text-[#f94000] bg-[#f94000]/10"
                         : "text-[#888888] hover:text-white hover:bg-white/5"
                     }`}
                   >

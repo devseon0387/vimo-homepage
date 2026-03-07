@@ -1,14 +1,33 @@
-import fs from "fs";
-import path from "path";
+import { supabase } from "./supabase";
 import type { PortfolioItem } from "@/data/portfolio";
 
-const DATA_FILE = path.join(process.cwd(), "data", "portfolio.json");
+export async function getPortfolioItems(): Promise<PortfolioItem[]> {
+  const { data, error } = await supabase
+    .from("portfolio_items")
+    .select("*")
+    .eq("is_published", true)
+    .order("display_order", { ascending: true })
+    .order("created_at", { ascending: false });
 
-export function getPortfolioItems(): PortfolioItem[] {
-  const raw = fs.readFileSync(DATA_FILE, "utf-8");
-  return JSON.parse(raw) as PortfolioItem[];
+  if (error) {
+    console.error("Failed to fetch portfolio items:", error);
+    return [];
+  }
+
+  return data as PortfolioItem[];
 }
 
-export function savePortfolioItems(items: PortfolioItem[]): void {
-  fs.writeFileSync(DATA_FILE, JSON.stringify(items, null, 2), "utf-8");
+export async function getCategories(): Promise<string[]> {
+  const { data, error } = await supabase
+    .from("portfolio_items")
+    .select("category")
+    .eq("is_published", true);
+
+  if (error) {
+    console.error("Failed to fetch categories:", error);
+    return [];
+  }
+
+  const unique = [...new Set(data.map((item) => item.category as string))].sort();
+  return unique;
 }

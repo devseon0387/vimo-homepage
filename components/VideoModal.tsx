@@ -1,17 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { PortfolioItem } from "@/data/portfolio";
+import { PortfolioItem, getYoutubeEmbedUrl } from "@/data/portfolio";
 
 interface VideoModalProps {
   item: PortfolioItem | null;
+  items?: PortfolioItem[];
   onClose: () => void;
+  onNavigate?: (item: PortfolioItem) => void;
 }
 
-export default function VideoModal({ item, onClose }: VideoModalProps) {
+export default function VideoModal({ item, items, onClose, onNavigate }: VideoModalProps) {
   const [iframeLoaded, setIframeLoaded] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+
+  const currentIndex = item && items ? items.findIndex((i) => i.id === item.id) : -1;
+  const hasPrev = currentIndex > 0;
+  const hasNext = items ? currentIndex < items.length - 1 : false;
+
+  const goPrev = useCallback(() => {
+    if (hasPrev && items && onNavigate) onNavigate(items[currentIndex - 1]);
+  }, [hasPrev, items, currentIndex, onNavigate]);
+
+  const goNext = useCallback(() => {
+    if (hasNext && items && onNavigate) onNavigate(items[currentIndex + 1]);
+  }, [hasNext, items, currentIndex, onNavigate]);
 
   useEffect(() => {
     setIframeLoaded(false);
@@ -27,18 +42,46 @@ export default function VideoModal({ item, onClose }: VideoModalProps) {
     };
   }, [item]);
 
+  // Keyboard: Esc, Left, Right
   useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
+    const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft") goPrev();
+      if (e.key === "ArrowRight") goNext();
     };
-    window.addEventListener("keydown", handleEsc);
-    return () => window.removeEventListener("keydown", handleEsc);
-  }, [onClose]);
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose, goPrev, goNext]);
+
+  // Focus trap
+  useEffect(() => {
+    if (!item || !modalRef.current) return;
+    const modal = modalRef.current;
+    const focusable = modal.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    modal.addEventListener("keydown", trap);
+    return () => modal.removeEventListener("keydown", trap);
+  }, [item]);
 
   return (
     <AnimatePresence>
       {item && (
         <motion.div
+          ref={modalRef}
           role="dialog"
           aria-modal="true"
           aria-label={item.title}
@@ -60,27 +103,43 @@ export default function VideoModal({ item, onClose }: VideoModalProps) {
             {/* Close button */}
             <motion.button
               ref={closeRef}
-              initial={{ opacity: 1 }}
-              animate={{ opacity: 1 }}
               whileHover={{ scale: 1.1 }}
               onClick={onClose}
               className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 hover:bg-accent text-white transition-colors"
               aria-label="닫기"
             >
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </motion.button>
+
+            {/* Prev / Next buttons */}
+            {onNavigate && items && items.length > 1 && (
+              <>
+                {hasPrev && (
+                  <button
+                    onClick={goPrev}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 hover:bg-accent text-white transition-colors"
+                    aria-label="이전 영상"
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+                )}
+                {hasNext && (
+                  <button
+                    onClick={goNext}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-black/50 hover:bg-accent text-white transition-colors"
+                    aria-label="다음 영상"
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                )}
+              </>
+            )}
 
             {/* Video */}
             <div className="aspect-video relative bg-black">
@@ -94,7 +153,7 @@ export default function VideoModal({ item, onClose }: VideoModalProps) {
                 </div>
               )}
               <iframe
-                src={item.videoUrl}
+                src={getYoutubeEmbedUrl(item.youtube_url)}
                 title={item.title}
                 className={`w-full h-full transition-opacity duration-300 ${iframeLoaded ? "opacity-100" : "opacity-0"}`}
                 allow="picture-in-picture; fullscreen"
@@ -114,10 +173,8 @@ export default function VideoModal({ item, onClose }: VideoModalProps) {
                 {item.category}
               </span>
               <h3 className="text-xl font-bold mt-2">{item.title}</h3>
-              <p className="text-muted text-sm mt-1">
-                클라이언트: {item.client}
-              </p>
-              <p className="text-muted text-sm mt-2">{item.description}</p>
+              <p className="text-muted text-sm mt-1">클라이언트: {item.client}</p>
+              {item.description && <p className="text-muted text-sm mt-2">{item.description}</p>}
             </motion.div>
           </motion.div>
         </motion.div>

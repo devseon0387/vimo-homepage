@@ -295,7 +295,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
                     {/* Thumbnail */}
                     <div className="aspect-video bg-white/5 relative overflow-hidden">
                       <Image
-                        src={item.thumbnail}
+                        src={item.thumbnail || ""}
                         alt={item.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"

@@ -207,7 +207,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 }, exit: { duration: 0.15 } }}
+            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 } }}
             className="flex flex-col gap-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -268,7 +268,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 }, exit: { duration: 0.15 } }}
+            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 } }}
             className="flex flex-col gap-4"
           >
             {/* 포트폴리오 레퍼런스 */}
@@ -294,7 +294,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
                         className="flex items-center gap-2 bg-accent/10 border border-accent/20 rounded-lg pl-2.5 pr-1.5 py-1.5"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={item.thumbnail} alt={item.title} className="w-6 h-6 rounded object-cover shrink-0" />
+                        <img src={item.thumbnail || ""} alt={item.title} className="w-6 h-6 rounded object-cover shrink-0" />
                         <div className="min-w-0">
                           <p className="text-[12px] font-medium leading-tight line-clamp-1 text-[#1a1a1a]">{item.title}</p>
                           <p className="text-[10px] text-[#888] leading-tight">{item.category}</p>
@@ -395,7 +395,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 }, exit: { duration: 0.15 } }}
+            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 } }}
             className="flex flex-col gap-5"
           >
             <div>
@@ -450,7 +450,7 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 }, exit: { duration: 0.15 } }}
+            transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94], layout: { type: "spring", stiffness: 260, damping: 30 } }}
             className="flex flex-col gap-5"
           >
             {/* 이메일 + 연락처 */}

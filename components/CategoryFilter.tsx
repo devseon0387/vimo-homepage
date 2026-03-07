@@ -1,12 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Category } from "@/data/portfolio";
-
 interface CategoryFilterProps {
-  categories: Category[];
-  selected: Category;
-  onSelect: (category: Category) => void;
+  categories: string[];
+  selected: string;
+  onSelect: (category: string) => void;
 }
 
 export default function CategoryFilter({

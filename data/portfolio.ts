@@ -14,6 +14,7 @@ export interface PortfolioItem {
   partner_id: string | null;
   created_at: string;
   updated_at: string;
+  thumbnail?: string;
 }
 
 export const categories: Category[] = [

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPortfolioItems } from "@/lib/portfolio";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://videomoment.kr";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://vi-mo.kr";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const items = await getPortfolioItems();

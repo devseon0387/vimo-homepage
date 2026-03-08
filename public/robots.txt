@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://videomoment.kr/sitemap.xml
+Sitemap: https://vi-mo.kr/sitemap.xml

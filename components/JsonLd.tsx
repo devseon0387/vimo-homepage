@@ -4,7 +4,7 @@ export default function JsonLd() {
     "@type": "VideoProductionCompany",
     name: "VideoMoment",
     alternateName: "비디오모먼트",
-    url: "https://videomoment.kr",
+    url: "https://vi-mo.kr",
     description:
       "기업홍보, 정보성 콘텐츠, 예능형 콘텐츠, 모션그래픽까지 — 기획부터 완성까지 함께하는 영상 제작 프로덕션.",
     address: {
@@ -15,7 +15,7 @@ export default function JsonLd() {
       addressCountry: "KR",
     },
     telephone: "02-1234-5678",
-    email: "hello@videomoment.kr",
+    email: "hello@vi-mo.kr",
     sameAs: [
       "https://youtube.com",
       "https://instagram.com",

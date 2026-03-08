@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://videomoment.kr";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://vi-mo.kr";
 
 export const metadata: Metadata = {
   title: {

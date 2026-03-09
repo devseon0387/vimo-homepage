@@ -77,7 +77,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-2 text-muted text-sm">
               <li>서울특별시 강남구 테헤란로 123</li>
               <li>Tel: 02-1234-5678</li>
-              <li>Email: hello@vi-mo.kr</li>
+              <li>Email: contact@vi-mo.kr</li>
             </ul>
             <div className="flex gap-4 mt-4">
               {[

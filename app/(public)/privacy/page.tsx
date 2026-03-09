@@ -62,7 +62,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold mt-10 mb-4">7. 개인정보 보호책임자</h2>
           <ul className="text-muted space-y-1 list-disc pl-5">
             <li>담당자: 경성진(경세온)</li>
-            <li>이메일: hello@vi-mo.kr</li>
+            <li>이메일: contact@vi-mo.kr</li>
           </ul>
 
           <p className="text-muted text-xs mt-12">

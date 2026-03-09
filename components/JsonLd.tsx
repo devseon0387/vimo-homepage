@@ -15,7 +15,7 @@ export default function JsonLd() {
       addressCountry: "KR",
     },
     telephone: "02-1234-5678",
-    email: "hello@vi-mo.kr",
+    email: "contact@vi-mo.kr",
     sameAs: [
       "https://youtube.com",
       "https://instagram.com",

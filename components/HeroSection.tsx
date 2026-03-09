@@ -54,7 +54,40 @@ export default function HeroSection() {
             transition={{ duration: 0.85, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight"
           >
-            <span className="text-[#f94000]">비디오모먼트</span>
+            {[
+              { char: "비", accent: true },
+              { char: "디", accent: false },
+              { char: "오", accent: false },
+              { char: "모", accent: true },
+              { char: "먼", accent: false },
+              { char: "트", accent: false },
+            ].map(({ char, accent }) => (
+              <motion.span
+                key={char}
+                initial={{ color: "#f94000" }}
+                animate={
+                  accent
+                    ? { color: "#f94000" }
+                    : {
+                        color: [
+                          "#f94000", "#f94000",
+                          "#ffffff", "#ffffff",
+                          "#f94000", "#f94000",
+                        ],
+                      }
+                }
+                transition={{
+                  duration: 8,
+                  delay: 2,
+                  repeat: Infinity,
+                  times: [0, 0.2, 0.3, 0.7, 0.8, 1],
+                  ease: "easeInOut",
+                }}
+                className="inline-block"
+              >
+                {char}
+              </motion.span>
+            ))}
           </motion.h1>
         </motion.div>
 
@@ -66,9 +99,11 @@ export default function HeroSection() {
           transition={{ duration: 0.7, delay: 0.7 }}
           className="text-[#999999] text-base sm:text-lg max-w-xl mx-auto mb-8 sm:mb-12 leading-relaxed"
         >
-          기업홍보, 정보성 콘텐츠, 예능형 콘텐츠, 모션그래픽까지
+          웹예능, 스포츠, 리뷰, 의학, 법률, 경제 등 <strong className="text-white font-semibold">다양한 분야의 영상을 제작</strong>해왔습니다.
           <br />
-          기획부터 완성까지 함께합니다.
+          <strong className="text-white font-semibold">3,000건이 넘는 영상을 제작</strong>하며 <strong className="text-white font-semibold">쌓아온 경험</strong>과 <strong className="text-white font-semibold">넓은 제작 스펙트럼</strong>을 바탕으로
+          <br />
+          <strong className="text-white font-semibold">가장 최적화된 영상을 제작</strong>합니다.
         </motion.p>
 
         {/* CTA */}

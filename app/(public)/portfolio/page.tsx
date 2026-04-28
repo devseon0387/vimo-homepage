@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import PortfolioGrid from "@/components/PortfolioGrid";
 import PortfolioPageHeader from "@/components/PortfolioPageHeader";
 import Footer from "@/components/Footer";
-import { getPortfolioItems } from "@/lib/portfolio";
+import { getPortfolioItems, getPortfolioCategories } from "@/lib/portfolio";
 
 export const dynamic = "force-dynamic";
 
@@ -12,8 +12,12 @@ export const metadata: Metadata = {
     "비디오모먼트의 포트폴리오를 확인하세요. 광고, 뮤직비디오, 기업홍보 등 다양한 영상 작품을 만나보세요.",
 };
 
-export default function PortfolioPage() {
-  const items = getPortfolioItems();
+export default async function PortfolioPage() {
+  const [items, dbCategories] = await Promise.all([
+    getPortfolioItems(),
+    getPortfolioCategories(),
+  ]);
+  const categories = ["전체", ...dbCategories];
 
   return (
     <>
@@ -23,7 +27,7 @@ export default function PortfolioPage() {
 
         <div className="max-w-7xl mx-auto relative">
           <PortfolioPageHeader />
-          <PortfolioGrid items={items} />
+          <PortfolioGrid items={items} categories={categories} />
         </div>
       </section>
       <Footer />

@@ -125,30 +125,30 @@ export default function ContactForm({ onStepChange }: { onStepChange?: (step: nu
     if (!validateStep3()) return;
     setIsSubmitting(true);
     const filledRefs = formData.references.filter(Boolean);
-    const portfolioRefStr =
-      portfolioRefs.length > 0
-        ? portfolioRefs.map((p) => `[${p.category}] ${p.title} (${p.client})`).join("\n")
-        : "없음";
     try {
-      const emailjs = (await import("@emailjs/browser")).default;
-      await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "YOUR_SERVICE_ID",
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "YOUR_TEMPLATE_ID",
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          phone: formData.phone,
-          project_type: formData.projectType,
-          budget: formData.budget || "미정",
-          referral_source: formData.referralSource || "미입력",
-          portfolio_references: portfolioRefStr,
-          extra_references: filledRefs.length > 0 ? filledRefs.join("\n") : "없음",
-          message: formData.message,
-        },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "YOUR_PUBLIC_KEY"
+      const { createClient } = await import("@supabase/supabase-js");
+      const supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
       );
+      const { error } = await supabase.from("inquiries").insert({
+        name: formData.name,
+        email: formData.email || null,
+        phone: formData.phone,
+        project_type: formData.projectType,
+        budget: formData.budget || null,
+        message: formData.message,
+        references_links: filledRefs.length > 0 ? filledRefs : [],
+        portfolio_references: portfolioRefs.map((p) => ({
+          id: p.id,
+          title: p.title,
+          category: p.category,
+          client: p.client,
+        })),
+        referral_source: formData.referralSource || null,
+      });
+      if (error) throw error;
     } catch {
-      // EmailJS 전송 실패
       setIsSubmitting(false);
       setErrors({ submit: "전송에 실패했습니다. 다시 시도해주세요." });
       return;

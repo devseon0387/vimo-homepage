@@ -15,8 +15,9 @@ export const metadata: Metadata = {
     "비디오모먼트는 브랜드의 이야기를 시네마틱 영상으로 만들어 잊을 수 없는 순간을 선사합니다. 광고, 뮤직비디오, 기업홍보 영상 제작.",
 };
 
-export default function Home() {
-  const featuredItems = getPortfolioItems().slice(0, 4);
+export default async function Home() {
+  const allItems = await getPortfolioItems();
+  const featuredItems = allItems.slice(0, 4);
 
   return (
     <>

@@ -4,8 +4,8 @@ import PortfolioTable from "@/components/admin/PortfolioTable";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminPage() {
-  const items = getPortfolioItems();
+export default async function AdminPage() {
+  const items = await getPortfolioItems();
 
   return (
     <>

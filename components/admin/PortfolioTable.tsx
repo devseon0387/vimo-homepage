@@ -14,7 +14,7 @@ export default function PortfolioTable({ items: initialItems }: PortfolioTablePr
   const [items, setItems] = useState(initialItems);
   const [showForm, setShowForm] = useState(false);
   const [editItem, setEditItem] = useState<PortfolioItem | null>(null);
-  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [reordering, setReordering] = useState(false);
@@ -72,7 +72,7 @@ export default function PortfolioTable({ items: initialItems }: PortfolioTablePr
   };
 
   // ── CRUD ────────────────────────────────────────────────
-  const handleDelete = async (id: number) => {
+  const handleDelete = async (id: string) => {
     if (!confirm("정말 삭제하시겠습니까?")) return;
     setDeletingId(id);
 

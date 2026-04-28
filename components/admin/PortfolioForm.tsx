@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { PortfolioItem, Category } from "@/data/portfolio";
-import { categories } from "@/data/portfolio";
+import type { PortfolioItem } from "@/data/portfolio";
 import ImageUploader from "./ImageUploader";
 
 interface PortfolioFormProps {
@@ -19,7 +18,7 @@ export default function PortfolioForm({
   const isEdit = item !== null;
   const [form, setForm] = useState({
     title: item?.title ?? "",
-    category: (item?.category ?? "광고") as Category,
+    category: item?.category ?? "광고",
     thumbnail: item?.thumbnail ?? "",
     videoUrl: item?.videoUrl ?? "",
     client: item?.client ?? "",
@@ -64,7 +63,7 @@ export default function PortfolioForm({
     }
   };
 
-  const categoryOptions = categories.filter((c) => c !== "전체");
+  const categoryOptions = ["광고", "뮤직비디오", "기업홍보", "숏폼", "기타"];
 
   return (
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">

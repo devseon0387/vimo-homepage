@@ -1,20 +1,11 @@
-export type Category = "전체" | "광고" | "뮤직비디오" | "기업홍보" | "숏폼";
+export type Category = string;
 
 export interface PortfolioItem {
-  id: number;
+  id: string;
   title: string;
-  category: Category;
+  category: string;
   thumbnail: string;
   videoUrl: string;
   client: string;
   description: string;
 }
-
-export const categories: Category[] = [
-  "전체",
-  "광고",
-  "뮤직비디오",
-  "기업홍보",
-  "숏폼",
-];
-

@@ -3,29 +3,34 @@
 import { useState, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { PortfolioItem, Category, categories } from "@/data/portfolio";
+import { PortfolioItem } from "@/data/portfolio";
 import CategoryFilter from "./CategoryFilter";
 import PortfolioCard from "./PortfolioCard";
 import VideoModal from "./VideoModal";
 
 interface PortfolioGridProps {
   items: PortfolioItem[];
+  categories?: string[];
   showFilter?: boolean;
 }
 
 export default function PortfolioGrid({
   items,
+  categories: catsProp,
   showFilter = true,
 }: PortfolioGridProps) {
+  // categories prop이 없으면 아이템에서 추출
+  const categories = catsProp ?? ["전체", ...Array.from(new Set(items.map(i => i.category).filter(Boolean)))];
+
   const router = useRouter();
   const searchParams = useSearchParams();
-  const paramCategory = searchParams.get("category") as Category | null;
+  const paramCategory = searchParams.get("category");
   const initialCategory = paramCategory && categories.includes(paramCategory) ? paramCategory : "전체";
 
-  const [selectedCategory, setSelectedCategory] = useState<Category>(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
 
-  const handleCategorySelect = useCallback((category: Category) => {
+  const handleCategorySelect = useCallback((category: string) => {
     setSelectedCategory(category);
     const params = new URLSearchParams(searchParams.toString());
     if (category === "전체") {

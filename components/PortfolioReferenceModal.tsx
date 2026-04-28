@@ -94,7 +94,7 @@ export default function PortfolioReferenceModal({ selected, onConfirm, onClose }
     });
   };
 
-  const isSelected = (id: number) => localSelected.some((p) => p.id === id);
+  const isSelected = (id: string) => localSelected.some((p) => p.id === id);
   const isFull = localSelected.length >= MAX;
 
   // grid key changes → triggers stagger re-animation
